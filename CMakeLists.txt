@@ -1,10 +1,6 @@
-cmake_minimum_required(VERSION 4.4 FATAL_ERROR)
-
-set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "f35a9ac6-8463-4d38-8eec-5d6008153e7d")
+cmake_minimum_required(VERSION 4.5 FATAL_ERROR)
 
 project(ModulesWokShop LANGUAGES CXX)
-
-set(CMAKE_CXX_MODULE_STD 1)
 
 set (CMAKE_CXX_STANDARD 23)
 set (CMAKE_CXX_EXTENSIONS OFF)
@@ -53,5 +49,8 @@ add_subdirectory(NameMangling)
 add_subdirectory(MigrateToUsingStd)
 
 add_subdirectory(InterfacePartition)
+
+# some more experiments with import std
+add_subdirectory(ImportStdLowHangingFruit)
 
 #add_subdirectory(Test)
