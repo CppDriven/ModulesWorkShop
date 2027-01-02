@@ -12,3 +12,4 @@ target_sources(LibraryImpl2PartitionModuleAndPubViaPmi
             src/Helper.cpp      # is required not in the PUBLIC section (really needed or shortcoming of cmake ? )
 )
 
+target_compile_options(LibraryImpl2PartitionModuleAndPubViaPmi PRIVATE "-Wno-import-implementation-partition-unit-in-interface-unit")

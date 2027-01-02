@@ -11,7 +11,9 @@
 #else
 
 /// turn all of the above into 1 line:
+//#include <string>
 import std;
+//import std.compat;
 
 #endif
 
@@ -38,9 +40,11 @@ int main()
 {
     std::println("A little test program starting at {} .", std::source_location::current().line());
 
-    const auto shortest = shortestSize({"two", "you", "slowly", "spread", "the", "net"});
+    const auto shortest = shortestSize({"3", "you", "slowly", "spread", "the", "net"});
 
     std::println("{}", *shortest);
 
+//    int* foo = NULL;
+//    (void)foo;
     return 0;
 }

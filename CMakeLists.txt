@@ -1,36 +1,27 @@
 cmake_minimum_required(VERSION 4.5 FATAL_ERROR)
 
-project(ModulesWokShop LANGUAGES CXX)
+project(ModulesWorkShop LANGUAGES CXX)
 
 set (CMAKE_CXX_STANDARD 23)
 set (CMAKE_CXX_EXTENSIONS OFF)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
 
-if(CMAKE_CXX_COMPILER_ID MATCHES Clang)
-set (MY_CXX_FLAGS
-    "-Wall \
-    -Wextra \
-    -Wnon-virtual-dtor \
-    -Wsuggest-override \
-    -pedantic \
-    -pedantic-errors"
-    )
-else()
-set (MY_CXX_FLAGS
-    "-Wall \
-    -Wextra \
-    -Werror \
-    -Wnon-virtual-dtor \
-    -Wsuggest-override \
-    -pedantic \
-    -pedantic-errors"
-    )
-endif()
-
-
-set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${MY_CXX_FLAGS}")
-
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# warning policy for all, and some other needed options
+set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
+add_compile_options(
+    -Wall
+    -Wextra
+    -Wpedantic
+    -Wconversion
+    -Wsign-conversion
+#    -Wshadow
+    -Wnon-virtual-dtor
+    -Wsuggest-override
+    -pedantic
+    -pedantic-errors
+)
 
 add_subdirectory(HeaderOnly)
 add_subdirectory(HeaderAndImpl)
